@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeCraft — Software Engineering &amp; Digital Product Studio</title>
+  <meta name="description"
+    content="CodeCraft is an independent software studio crafting resilient web platforms, APIs, developer tools, and design systems.">
+  <meta name="author" content="Rel Escauso, Jhunmars Vasquez, Redin Abarre">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <a class="cc-skip" href="#main">Skip to content</a>
+
+  <header class="cc-header" id="top">
+    <div class="cc-nav-wrap">
+      <a class="cc-logo" href="#top" aria-label="CodeCraft home">
+        <span class="cc-logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
+            <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="currentColor" stroke-width="2" />
+            <path d="M10.5 9.5L6.5 14L10.5 18.5M17.5 9.5L21.5 14L17.5 18.5M15.2 8.5L12.8 19.5" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="cc-logo-text">CodeCraft</span>
+      </a>
+
+      <nav class="cc-nav" id="primaryNav" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#process">Process</a>
+        <a href="#estimator">Estimator</a>
+        <a href="#contact" class="cc-nav-cta">Start a project</a>
+      </nav>
+
+      <button class="cc-menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="primaryNav"
+        aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="cc-hero" id="hero">
+      <div class="cc-container cc-hero-grid">
+        <div class="cc-hero-copy">
+          <div class="cc-status-pill">
+            <span class="cc-pulse" aria-hidden="true"></span>
+            <span>Booking Q1 &amp; Q2 engineering sprints</span>
+          </div>
+          <h1>Software built to outlast the hype.</h1>
+          <p class="cc-lead">
+            CodeCraft is an independent product engineering studio built by Rel Escauso, Jhunmars Vasquez, and Redin
+            Abarre. We partner with founders and technical teams to design and ship fast, maintainable web platforms,
+            APIs, and design systems.
+          </p>
+          <div class="cc-hero-actions">
+            <a class="cc-btn cc-btn--primary" href="#estimator">Estimate your build</a>
+            <a class="cc-btn cc-btn--ghost" href="#work">Explore selected work</a>
+          </div>
+
+          <dl class="cc-hero-metrics">
+            <div>
+              <dt>Production Uptime</dt>
+              <dd>99.98%</dd>
+            </div>
+            <div>
+              <dt>Median p95 API</dt>
+              <dd>&lt; 42 ms</dd>
+            </div>
+            <div>
+              <dt>Shipped Products</dt>
+              <dd>48+</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="cc-hero-stage" id="heroStage">
+          <div class="cc-console" id="studioConsole">
+            <div class="cc-console-bar">
+              <div class="cc-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="cc-console-tabs" role="tablist" aria-label="Studio blueprint files">
+                <button type="button" role="tab" aria-selected="true" class="is-active"
+                  data-tab="arch">architecture.ts</button>
+                <button type="button" role="tab" aria-selected="false" data-tab="deploy">deploy.yml</button>
+                <button type="button" role="tab" aria-selected="false" data-tab="telemetry">telemetry.json</button>
+              </div>
+              <button type="button" class="cc-copy-btn" id="copyCodeBtn" aria-label="Copy code snippet">Copy</button>
+            </div>
+
+            <div class="cc-console-body">
+              <pre class="cc-code is-active"
+                data-panel="arch"><code><span class="tok-cm">// CodeCraft Studio — Blueprint v4.2</span>
+<span class="tok-kw">import</span> { createService, edgeCache } <span class="tok-kw">from</span> <span class="tok-str">"@codecraft/core"</span>;
+
+<span class="tok-kw">export const</span> platform = <span class="tok-fn">createService</span>({
+  runtime: <span class="tok-str">"distributed-edge"</span>,
+  database: <span class="tok-str">"postgres-replicated"</span>,
+  slaTarget: <span class="tok-num">99.98</span>,
+  strictTypes: <span class="tok-kw">true</span>,
+  cache: <span class="tok-fn">edgeCache</span>({ staleWhileRevalidate: <span class="tok-num">60</span> })
+});
+
+<span class="tok-cm">// Zero-downtime release gate</span>
+<span class="tok-kw">await</span> platform.<span class="tok-fn">verify</span>([<span class="tok-str">"a11y"</span>, <span class="tok-str">"e2e"</span>, <span class="tok-str">"cwv-budget"</span>]);</code></pre>
+
+              <pre class="cc-code" data-panel="deploy" hidden><code><span class="tok-kw">name:</span> <span class="tok-str">production-release</span>
+<span class="tok-kw">on:</span>
+  <span class="tok-kw">push:</span>
+    <span class="tok-kw">branches:</span> [<span class="tok-str">"main"</span>]
+
+<span class="tok-kw">jobs:</span>
+  <span class="tok-kw">verify_and_ship:</span>
+    <span class="tok-kw">steps:</span>
+      - <span class="tok-fn">run:</span> npm run typecheck &amp;&amp; npm test
+      - <span class="tok-fn">run:</span> lighthouse --budget-path=budget.json
+      - <span class="tok-fn">deploy:</span> canary (10% -&gt; 100% auto-rollback)</code></pre>
+
+              <pre class="cc-code" data-panel="telemetry" hidden><code>{
+  <span class="tok-kw">"studio"</span>: <span class="tok-str">"CodeCraft"</span>,
+  <span class="tok-kw">"team"</span>: [<span class="tok-str">"Rel Escauso"</span>, <span class="tok-str">"Jhunmars Vasquez"</span>, <span class="tok-str">"Redin Abarre"</span>],
+  <span class="tok-kw">"lighthousePerformance"</span>: <span class="tok-num">99</span>,
+  <span class="tok-kw">"accessibilityScore"</span>: <span class="tok-num">100</span>,
+  <span class="tok-kw">"bundleGzipKb"</span>: <span class="tok-num">24.6</span>,
+  <span class="tok-kw">"deployFrequency"</span>: <span class="tok-str">"on-merge"</span>,
+  <span class="tok-kw">"clientRetention"</span>: <span class="tok-str">"94%"</span>
+}</code></pre>
+            </div>
+
+            <div class="cc-console-footer">
+              <span class="cc-badge-live"><i aria-hidden="true"></i> All checks passing</span>
+              <span class="cc-mono">TS 5.x · Zero bloat · WCAG AA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker Marquee -->
+    <div class="cc-marquee" aria-hidden="true">
+      <div class="cc-marquee-track">
+        <span>TypeScript</span>
+        <span>Distributed APIs</span>
+        <span>Design Systems</span>
+        <span>Edge Compute</span>
+        <span>Performance Audits</span>
+        <span>Developer Tools</span>
+        <span>TypeScript</span>
+        <span>Distributed APIs</span>
+        <span>Design Systems</span>
+        <span>Edge Compute</span>
+        <span>Performance Audits</span>
+        <span>Developer Tools</span>
+      </div>
+    </div>
+
+    <!-- Selected Work -->
+    <section class="cc-section" id="work">
+      <div class="cc-container">
+        <div class="cc-section-head">
+          <div>
+            <span class="cc-eyebrow">01 / Selected Work</span>
+            <h2>Systems shipped under real load.</h2>
+          </div>
+          <div class="cc-filters" role="tablist" aria-label="Filter projects by discipline">
+            <button type="button" role="tab" aria-selected="true" class="is-active" data-filter="All">All</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="Web Platform">Web Platform</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="Developer Tools">Developer
+              Tools</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="Fintech &amp; API">Fintech &amp;
+              API</button>
+            <button type="button" role="tab" aria-selected="false" data-filter="Design System">Design System</button>
+          </div>
+        </div>
+
+        <div class="cc-work-grid" id="workGrid">
+          <article class="cc-card" data-category="Developer Tools" data-project="tracegrid">
+            <div class="cc-card-visual cc-vis-indigo" aria-hidden="true">
+              <svg viewBox="0 0 360 200" fill="none">
+                <rect x="24" y="24" width="312" height="152" rx="10" stroke="currentColor" stroke-opacity="0.3" />
+                <path d="M24 54H336" stroke="currentColor" stroke-opacity="0.25" />
+                <circle cx="44" cy="39" r="4" fill="currentColor" fill-opacity="0.5" />
+                <circle cx="58" cy="39" r="4" fill="currentColor" fill-opacity="0.35" />
+                <path d="M44 134L98 104L148 118L206 76L262 92L316 58" stroke="#C8F550" stroke-width="3"
+                  stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="206" cy="76" r="5" fill="#C8F550" />
+                <circle cx="316" cy="58" r="5" fill="#C8F550" />
+                <rect x="44" y="148" width="64" height="10" rx="5" fill="currentColor" fill-opacity="0.25" />
+                <rect x="118" y="148" width="92" height="10" rx="5" fill="currentColor" fill-opacity="0.16" />
+              </svg>
+            </div>
+            <div class="cc-card-meta">
+              <span class="cc-tag">Developer Tools</span>
+              <span class="cc-mono">2026</span>
+            </div>
+            <h3>TraceGrid Telemetry</h3>
+            <p>Real-time distributed trace explorer handling 120k spans/sec with sub-100ms query filtering.</p>
+            <div class="cc-card-footer">
+              <span class="cc-metric">-64% query latency</span>
+              <button type="button" class="cc-link-btn" data-open-case="tracegrid">Inspect case study &rarr;</button>
+            </div>
+          </article>
+
+          <article class="cc-card" data-category="Fintech &amp; API" data-project="ledgerflow">
+            <div class="cc-card-visual cc-vis-dark" aria-hidden="true">
+              <svg viewBox="0 0 360 200" fill="none">
+                <rect x="32" y="34" width="128" height="132" rx="10" stroke="#F5F4F0" stroke-opacity="0.25" />
+                <rect x="200" y="34" width="128" height="58" rx="10" stroke="#C8F550" stroke-opacity="0.7" />
+                <rect x="200" y="108" width="128" height="58" rx="10" stroke="#F5F4F0" stroke-opacity="0.25" />
+                <path d="M160 64H200M160 136H200" stroke="#C8F550" stroke-width="2.5" stroke-dasharray="4 4" />
+                <rect x="50" y="56" width="90" height="12" rx="6" fill="#F5F4F0" fill-opacity="0.25" />
+                <rect x="50" y="80" width="68" height="10" rx="5" fill="#F5F4F0" fill-opacity="0.15" />
+                <rect x="50" y="128" width="84" height="16" rx="8" fill="#2B4EFF" />
+              </svg>
+            </div>
+            <div class="cc-card-meta">
+              <span class="cc-tag">Fintech &amp; API</span>
+              <span class="cc-mono">2026</span>
+            </div>
+            <h3>LedgerFlow Clearing</h3>
+            <p>Idempotent settlement engine and developer SDK processing $420M+ in annual B2B volume.</p>
+            <div class="cc-card-footer">
+              <span class="cc-metric">99.995% webhook SLA</span>
+              <button type="button" class="cc-link-btn" data-open-case="ledgerflow">Inspect case study &rarr;</button>
+            </div>
+          </article>
+
+          <article class="cc-card" data-category="Web Platform" data-project="meridian">
+            <div class="cc-card-visual cc-vis-lime" aria-hidden="true">
+              <svg viewBox="0 0 360 200" fill="none">
+                <rect x="28" y="28" width="304" height="144" rx="12" stroke="#121316" stroke-opacity="0.25" />
+                <rect x="48" y="48" width="110" height="104" rx="8" fill="#121316" fill-opacity="0.08" />
+                <rect x="176" y="48" width="136" height="44" rx="8" fill="#121316" />
+                <rect x="176" y="106" width="62" height="46" rx="8" fill="#2B4EFF" fill-opacity="0.85" />
+                <rect x="250" y="106" width="62" height="46" rx="8" stroke="#121316" stroke-opacity="0.35" />
+              </svg>
+            </div>
+            <div class="cc-card-meta">
+              <span class="cc-tag">Web Platform</span>
+              <span class="cc-mono">2025</span>
+            </div>
+            <h3>Meridian Climate Grid</h3>
+            <p>Interactive regional energy forecasting workspace uniting live satellite feeds with grid modeling.</p>
+            <div class="cc-card-footer">
+              <span class="cc-metric">3.2x faster reports</span>
+              <button type="button" class="cc-link-btn" data-open-case="meridian">Inspect case study &rarr;</button>
+            </div>
+          </article>
+
+          <article class="cc-card" data-category="Design System" data-project="lattice">
+            <div class="cc-card-visual cc-vis-paper" aria-hidden="true">
+              <svg viewBox="0 0 360 200" fill="none">
+                <rect x="34" y="34" width="84" height="58" rx="8" stroke="#121316" stroke-width="2" />
+                <rect x="138" y="34" width="84" height="58" rx="8" fill="#2B4EFF" />
+                <rect x="242" y="34" width="84" height="58" rx="8" stroke="#121316" stroke-opacity="0.3" />
+                <rect x="34" y="110" width="188" height="54" rx="8" fill="#121316" fill-opacity="0.06" stroke="#121316"
+                  stroke-opacity="0.2" />
+                <rect x="242" y="110" width="84" height="54" rx="27" fill="#C8F550" stroke="#121316" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="cc-card-meta">
+              <span class="cc-tag">Design System</span>
+              <span class="cc-mono">2025</span>
+            </div>
+            <h3>Lattice UI Foundation</h3>
+            <p>Multi-brand accessible component library and automated Figma-to-code token pipeline for 14 squads.</p>
+            <div class="cc-card-footer">
+              <span class="cc-metric">100% WCAG AA pass</span>
+              <button type="button" class="cc-link-btn" data-open-case="lattice">Inspect case study &rarr;</button>
+            </div>
+          </article>
+
+          <article class="cc-card" data-category="Web Platform" data-project="harbor">
+            <div class="cc-card-visual cc-vis-dark" aria-hidden="true">
+              <svg viewBox="0 0 360 200" fill="none">
+                <circle cx="110" cy="100" r="56" stroke="#2B4EFF" stroke-width="2.5" />
+                <circle cx="110" cy="100" r="32" stroke="#C8F550" stroke-width="2" stroke-dasharray="6 4" />
+                <rect x="194" y="54" width="130" height="18" rx="9" fill="#F5F4F0" fill-opacity="0.2" />
+                <rect x="194" y="88" width="96" height="18" rx="9" fill="#F5F4F0" fill-opacity="0.14" />
+                <rect x="194" y="122" width="112" height="24" rx="12" fill="#C8F550" />
+              </svg>
+            </div>
+            <div class="cc-card-meta">
+              <span class="cc-tag">Web Platform</span>
+              <span class="cc-mono">2025</span>
+            </div>
+            <h3>Harbor Freight Portal</h3>
+            <p>Offline-capable logistics dispatch hub syncing container manifests across 18 coastal terminals.</p>
+            <div class="cc-card-footer">
+              <span class="cc-metric">41% fewer dispatch errors</span>
+              <button type="button" class="cc-link-btn" data-open-case="harbor">Inspect case study &rarr;</button>
+            </div>
+          </article>
+
+          <article class="cc-card" data-category="Developer Tools" data-project="forgecli">
+            <div class="cc-card-visual cc-vis-indigo" aria-hidden="true">
+              <svg viewBox="0 0 360 200" fill="none">
+                <rect x="36" y="30" width="288" height="140" rx="10" fill="#121316" fill-opacity="0.35" stroke="#F5F4F0"
+                  stroke-opacity="0.28" />
+                <path d="M62 76L86 96L62 116" stroke="#C8F550" stroke-width="3" stroke-linecap="round"
+                  stroke-linejoin="round" />
+                <line x1="102" y1="116" x2="156" y2="116" stroke="#F5F4F0" stroke-width="3" stroke-linecap="round" />
+                <rect x="62" y="136" width="180" height="10" rx="5" fill="#F5F4F0" fill-opacity="0.22" />
+              </svg>
+            </div>
+            <div class="cc-card-meta">
+              <span class="cc-tag">Developer Tools</span>
+              <span class="cc-mono">2026</span>
+            </div>
+            <h3>ForgePreview Cloud</h3>
+            <p>Ephemeral PR preview environments spinning up isolated Postgres branches in under 9 seconds.</p>
+            <div class="cc-card-footer">
+              <span class="cc-metric">8.4s cold boot</span>
+              <button type="button" class="cc-link-btn" data-open-case="forgecli">Inspect case study &rarr;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section class="cc-section cc-section--ink" id="capabilities">
+      <div class="cc-container">
+        <div class="cc-section-head">
+          <div>
+            <span class="cc-eyebrow cc-eyebrow--lime">02 / Capabilities</span>
+            <h2>Full-lifecycle craft, zero hand-off drag.</h2>
+          </div>
+          <p class="cc-section-sub">Senior engineers and product designers working in one integrated unit from
+            architecture diagram to production telemetry.</p>
+        </div>
+
+        <div class="cc-cap-grid">
+          <article class="cc-cap-card">
+            <span class="cc-cap-num">01</span>
+            <h3>Product &amp; Web Engineering</h3>
+            <p>Resilient client and full-stack applications engineered for instant navigation, optimistic state, and
+              long-term maintainability.</p>
+            <ul class="cc-pill-list">
+              <li>TypeScript</li>
+              <li>React / Next.js</li>
+              <li>Web Workers</li>
+              <li>Edge SSR</li>
+            </ul>
+          </article>
+
+          <article class="cc-cap-card">
+            <span class="cc-cap-num">02</span>
+            <h3>APIs &amp; Cloud Architecture</h3>
+            <p>High-throughput REST &amp; GraphQL services, idempotent billing webhooks, event pipelines, and
+              multi-region Postgres schemas.</p>
+            <ul class="cc-pill-list">
+              <li>Node / Go</li>
+              <li>PostgreSQL</li>
+              <li>Redis</li>
+              <li>OpenTelemetry</li>
+            </ul>
+          </article>
+
+          <article class="cc-cap-card">
+            <span class="cc-cap-num">03</span>
+            <h3>Design Systems &amp; UI Craft</h3>
+            <p>Composable component libraries, semantic token pipelines, keyboard-first accessibility, and purposeful
+              motion choreography.</p>
+            <ul class="cc-pill-list">
+              <li>Design Tokens</li>
+              <li>WCAG AA</li>
+              <li>Component Kits</li>
+              <li>CSS Architecture</li>
+            </ul>
+          </article>
+
+          <article class="cc-cap-card">
+            <span class="cc-cap-num">04</span>
+            <h3>Performance &amp; Code Audits</h3>
+            <p>Deep profiling for slow apps, Core Web Vitals remediation, bundle trimming, database indexing, and CI/CD
+              test hardening.</p>
+            <ul class="cc-pill-list">
+              <li>Profiling</li>
+              <li>CWV Optimization</li>
+              <li>Playwright E2E</li>
+              <li>Zero-Downtime CI</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="cc-team-block" id="team">
+          <div class="cc-team-head">
+            <span class="cc-eyebrow cc-eyebrow--lime">Core Studio Team</span>
+            <p>Direct collaboration with the engineers building your product.</p>
+          </div>
+          <div class="cc-team-grid">
+            <article class="cc-team-card">
+              <span class="cc-avatar" aria-hidden="true">RE</span>
+              <div>
+                <h3>Rel Escauso</h3>
+                <p>Co-Founder · CodeCraft Studio</p>
+              </div>
+            </article>
+            <article class="cc-team-card">
+              <span class="cc-avatar" aria-hidden="true">JV</span>
+              <div>
+                <h3>Jhunmars Vasquez</h3>
+                <p>Co-Founder · CodeCraft Studio</p>
+              </div>
+            </article>
+            <article class="cc-team-card">
+              <span class="cc-avatar" aria-hidden="true">RA</span>
+              <div>
+                <h3>Redin Abarre</h3>
+                <p>Co-Founder · CodeCraft Studio</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="cc-section" id="process">
+      <div class="cc-container">
+        <div class="cc-section-head">
+          <div>
+            <span class="cc-eyebrow">03 / How We Work</span>
+            <h2>Predictable cadence, transparent code.</h2>
+          </div>
+          <p class="cc-section-sub">Select any phase to inspect deliverables and weekly checkpoints.</p>
+        </div>
+
+        <div class="cc-process-layout">
+          <div class="cc-process-steps" role="tablist" aria-label="Engineering process phases">
+            <button type="button" role="tab" aria-selected="true" class="cc-step-btn is-active" data-step="0">
+              <span class="cc-step-idx">01</span>
+              <span>
+                <strong>Discovery &amp; Architecture</strong>
+                <small>Week 1</small>
+              </span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="cc-step-btn" data-step="1">
+              <span class="cc-step-idx">02</span>
+              <span>
+                <strong>Interactive Prototype</strong>
+                <small>Weeks 2–3</small>
+              </span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="cc-step-btn" data-step="2">
+              <span class="cc-step-idx">03</span>
+              <span>
+                <strong>Production Sprints</strong>
+                <small>Weeks 4–9</small>
+              </span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="cc-step-btn" data-step="3">
+              <span class="cc-step-idx">04</span>
+              <span>
+                <strong>Launch &amp; Handover</strong>
+                <small>Final Week</small>
+              </span>
+            </button>
+          </div>
+
+          <div class="cc-process-detail" id="processDetail" aria-live="polite">
+            <div class="cc-detail-head">
+              <span class="cc-tag">Phase 01</span>
+              <span class="cc-mono">Deliverables &amp; Gate</span>
+            </div>
+            <h3>Discovery &amp; Architecture</h3>
+            <p>We map domain boundaries, traffic profiles, and third-party dependencies before writing application code
+              so there are no costly rewrites mid-build.</p>
+            <ul class="cc-check-list">
+              <li>Technical RFC &amp; system architecture diagram</li>
+              <li>Database schema &amp; API contract specification</li>
+              <li>Performance &amp; accessibility budget baselines</li>
+              <li>Fixed-scope milestone schedule</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Estimator -->
+    <section class="cc-section cc-section--tint" id="estimator">
+      <div class="cc-container">
+        <div class="cc-section-head">
+          <div>
+            <span class="cc-eyebrow">04 / Scope Estimator</span>
+            <h2>Dial in your build scope.</h2>
+          </div>
+          <p class="cc-section-sub">Configure deliverables to see an indicative investment range and pre-fill your
+            project brief.</p>
+        </div>
+
+        <div class="cc-estimator-grid">
+          <div class="cc-estimator-controls">
+            <div class="cc-est-group">
+              <span class="cc-est-label">1. Primary Build Type</span>
+              <div class="cc-est-options" data-group="type">
+                <button type="button" class="cc-chip is-active" data-value="web-platform" data-min="24" data-max="38"
+                  data-weeks="8–12 wks" data-label="Web Platform">Web Platform</button>
+                <button type="button" class="cc-chip" data-value="brand-site" data-min="12" data-max="20"
+                  data-weeks="4–6 wks" data-label="Studio / Marketing Site">Studio / Marketing Site</button>
+                <button type="button" class="cc-chip" data-value="api-backend" data-min="20" data-max="34"
+                  data-weeks="6–10 wks" data-label="API &amp; Cloud Backend">API &amp; Cloud Backend</button>
+                <button type="button" class="cc-chip" data-value="design-system" data-min="16" data-max="26"
+                  data-weeks="5–8 wks" data-label="Design System">Design System</button>
+              </div>
+            </div>
+
+            <div class="cc-est-group">
+              <span class="cc-est-label">2. Engagement Cadence</span>
+              <div class="cc-est-options" data-group="cadence">
+                <button type="button" class="cc-chip is-active" data-value="standard" data-mult="1"
+                  data-label="Standard Milestone Build">Standard Milestone Build</button>
+                <button type="button" class="cc-chip" data-value="accelerated" data-mult="1.25"
+                  data-label="Accelerated Sprint">Accelerated Sprint</button>
+                <button type="button" class="cc-chip" data-value="retainer" data-mult="0.9"
+                  data-label="Embedded Squad Retainer">Embedded Squad Retainer</button>
+              </div>
+            </div>
+
+            <div class="cc-est-group">
+              <span class="cc-est-label">3. Engineering Modules (optional)</span>
+              <div class="cc-est-options" data-group="addons">
+                <button type="button" class="cc-chip" data-addon="Auth &amp; RBAC" data-cost="4">Auth &amp; RBAC
+                  (+$4k)</button>
+                <button type="button" class="cc-chip" data-addon="Billing &amp; Stripe" data-cost="5">Billing &amp;
+                  Stripe (+$5k)</button>
+                <button type="button" class="cc-chip" data-addon="CI/CD &amp; Telemetry" data-cost="3">CI/CD &amp;
+                  Telemetry (+$3k)</button>
+                <button type="button" class="cc-chip" data-addon="WCAG AA Audit" data-cost="3">WCAG AA Audit
+                  (+$3k)</button>
+                <button type="button" class="cc-chip" data-addon="Custom Motion &amp; SVG" data-cost="4">Custom Motion
+                  &amp; SVG (+$4k)</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="cc-estimator-summary" aria-label="Estimated scope summary">
+            <span class="cc-eyebrow cc-eyebrow--lime">Indicative Estimate</span>
+            <div class="cc-est-price" id="estPrice">$24k – $38k</div>
+            <p class="cc-est-note" id="estMeta">Web Platform · Standard Milestone Build · 8–12 wks</p>
+
+            <dl class="cc-est-breakdown">
+              <div>
+                <dt>Suggested Squad</dt>
+                <dd id="estSquad">1 Staff Engineer + 1 Product Designer</dd>
+              </div>
+              <div>
+                <dt>Selected Modules</dt>
+                <dd id="estAddons">Core architecture &amp; production deploy</dd>
+              </div>
+            </dl>
+
+            <button type="button" class="cc-btn cc-btn--lime cc-btn--full" id="applyScopeBtn">
+              Attach scope to inquiry &rarr;
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="cc-section" id="contact">
+      <div class="cc-container cc-contact-grid">
+        <div class="cc-contact-info">
+          <span class="cc-eyebrow">05 / Start a Conversation</span>
+          <h2>Tell us what you are building.</h2>
+          <p>We reply within one business day with initial architectural thoughts, availability, and next steps—no sales
+            fluff.</p>
+
+          <div class="cc-direct-box">
+            <span class="cc-mono">Direct studio inbox</span>
+            <div class="cc-email-row">
+              <strong>hello@codecraft.studio</strong>
+              <button type="button" class="cc-copy-inline" id="copyEmailBtn">Copy email</button>
+            </div>
+          </div>
+
+          <ul class="cc-studio-facts">
+            <li>Led by Rel Escauso, Jhunmars Vasquez &amp; Redin Abarre</li>
+            <li>Remote-first team across UTC+0, UTC-5 &amp; UTC+8</li>
+            <li>Direct Slack &amp; GitHub access with your engineers</li>
+            <li>Full IP &amp; repository ownership from commit one</li>
+          </ul>
+        </div>
+
+        <form class="cc-form" id="contactForm" novalidate>
+          <div class="cc-scope-banner" id="attachedScopeBanner" hidden>
+            <span id="attachedScopeText"></span>
+            <button type="button" id="clearScopeBtn" aria-label="Clear attached scope">&times;</button>
+          </div>
+
+          <div class="cc-field-row">
+            <div class="cc-field">
+              <label for="clientName">Your name</label>
+              <input type="text" id="clientName" name="name" placeholder="Maya Lin" required>
+            </div>
+            <div class="cc-field">
+              <label for="clientEmail">Work email</label>
+              <input type="email" id="clientEmail" name="email" placeholder="maya@company.com" required>
+            </div>
+          </div>
+
+          <div class="cc-field">
+            <label for="clientCompany">Company or project URL (optional)</label>
+            <input type="text" id="clientCompany" name="company" placeholder="https://acme.dev">
+          </div>
+
+          <div class="cc-field">
+            <label for="clientBrief">Project goals &amp; technical context</label>
+            <textarea id="clientBrief" name="brief" rows="4"
+              placeholder="What are we shipping, what stack or constraints matter, and when are you hoping to launch?"
+              required></textarea>
+          </div>
+
+          <button type="submit" class="cc-btn cc-btn--primary cc-btn--full">Send project inquiry</button>
+          <p class="cc-form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="cc-footer">
+    <div class="cc-container cc-footer-inner">
+      <div class="cc-footer-brand">
+        <strong>CodeCraft</strong>
+        <span>Rel Escauso · Jhunmars Vasquez · Redin Abarre</span>
+      </div>
+      <div class="cc-footer-links">
+        <a href="#work">Work</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#process">Process</a>
+        <a href="#estimator">Estimator</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <p class="cc-footer-copy">&copy; <span id="yearNow">2026</span> CodeCraft Studio · Built by Rel Escauso, Jhunmars
+        Vasquez &amp; Redin Abarre.</p>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="cc-modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="cc-modal-backdrop" data-close-modal></div>
+    <div class="cc-modal-panel" role="document">
+      <div class="cc-modal-head">
+        <span class="cc-tag" id="modalCategory">Category</span>
+        <button type="button" class="cc-modal-close" id="closeModalBtn" aria-label="Close case study">&times;</button>
+      </div>
+      <h2 id="modalTitle">Project Title</h2>
+      <p class="cc-modal-summary" id="modalSummary"></p>
+
+      <div class="cc-modal-cols">
+        <div>
+          <h3>The Challenge</h3>
+          <p id="modalChallenge"></p>
+        </div>
+        <div>
+          <h3>Engineering Solution</h3>
+          <p id="modalSolution"></p>
+        </div>
+      </div>
+
+      <div class="cc-modal-stack">
+        <span class="cc-mono">Architecture &amp; Stack</span>
+        <ul class="cc-pill-list" id="modalStack"></ul>
+      </div>
+
+      <div class="cc-modal-footer">
+        <strong class="cc-metric" id="modalMetric"></strong>
+        <a href="#contact" class="cc-btn cc-btn--primary" id="modalCta">Build something similar</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
